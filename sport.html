@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports News Hub - Latest Sports Updates</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0055cc;
+            --primary-dark: #003d99;
+            --background: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --border: #e0e0e0;
+            --accent: #0080ff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 4rem;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-category {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .card-date {
+            font-weight: 500;
+        }
+
+        .card-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .card-link:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            section h2 {
+                font-size: 1.3rem;
+            }
+
+            .card-title {
+                font-size: 1.1rem;
+            }
+
+            .card-description {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SportsHub</div>
+            <ul class="nav-links">
+                <li><a href="#latest">Latest</a></li>
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="#football">Football</a></li>
+                <li><a href="#basketball">Basketball</a></li>
+                <li><a href="#tennis">Tennis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Latest News Section -->
+        <section id="latest">
+            <h2>Latest News</h2>
+            <div class="cards-grid">
+                <article class="news-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMHKS-i0R9QR1lKsLWqxCdBsjaSG9J7jYM6w&s" alt="Soccer player in action" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Soccer</span>
+                        <h3 class="card-title">Historic Victory: New Champions Crowned</h3>
+                        <p class="card-description">An unexpected triumph as underdogs claim their first league title in over a decade with an thrilling final match performance.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Nov 9, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvVinQ4cqk8cPWB730Ig6103ayVTwwjxDqYw&s" alt="Basketball court action" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Basketball</span>
+                        <h3 class="card-title">Legendary Player Announces Retirement</h3>
+                        <p class="card-description">One of basketball's greatest players bids farewell after an illustrious career spanning two decades and countless records.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Nov 8, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://english.ahram.org.eg/Media/News/2025/11/5/41_2025-638979584486213503-621.jpg" alt="Tennis player serving" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Tennis</span>
+                        <h3 class="card-title">Rising Star Claims First Grand Slam</h3>
+                        <p class="card-description">A breakthrough moment as an emerging talent wins their maiden Grand Slam tournament in a stunning upset victory.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Nov 7, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Featured Section -->
+        <section id="featured">
+            <h2>Featured Stories</h2>
+            <div class="cards-grid">
+                <article class="news-card">
+                    <img src="https://api.beyondkick.com/uploads/large_Giorgi_Malania_1_b5564dd203.webp" alt="Team celebration" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Feature</span>
+                        <h3 class="card-title">Behind the Glory: Training Camp Secrets</h3>
+                        <p class="card-description">Exclusive access to the rigorous preparation and strategies that top athletes use to maintain peak performance.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Nov 6, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnt_Lxgxpn-PJ2-Dh4ZsHrvay35o07nNxR7A&s" alt="Coach with team" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Interview</span>
+                        <h3 class="card-title">Coach Shares Path to Success</h3>
+                        <p class="card-description">An in-depth conversation with a championship-winning coach about leadership, strategy, and building championship teams.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Nov 5, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500&h=300&fit=crop" alt="Young athlete training" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Development</span>
+                        <h3 class="card-title">Youth Programs: Building Future Stars</h3>
+                        <p class="card-description">How investment in youth development is creating the next generation of world-class athletes and champions.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Nov 4, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Football Section -->
+        <section id="football">
+            <h2>Football</h2>
+            <div class="cards-grid">
+                <article class="news-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh_PdJCO0HTlirN3tVYq2qoSRqUkS4XrrNnw&s" alt="Football player passing ball" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Football</span>
+                        <h3 class="card-title">Championship Game Set for Historic Matchup</h3>
+                        <p class="card-description">Two powerhouse teams will face off in what promises to be one of the most thrilling championship games in recent history.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Nov 3, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://imageio.forbes.com/specials-images/imageserve/6244a96ea895fdd208503f2f/0x0.jpg?format=jpg&height=900&width=1600&fit=bounds" alt="Football stadium" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Football</span>
+                        <h3 class="card-title">New Stadium Opens with Record Attendance</h3>
+                        <p class="card-description">A state-of-the-art football stadium opens its doors with a spectacular opening ceremony and record-breaking attendance figures.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Nov 2, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500&h=300&fit=crop" alt="Football player catching ball" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Football</span>
+                        <h3 class="card-title">Star Receiver Signs Record-Breaking Contract</h3>
+                        <p class="card-description">One of football's elite receivers inks a groundbreaking multi-year deal that redefines player compensation in the sport.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Nov 1, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Basketball Section -->
+        <section id="basketball">
+            <h2>Basketball</h2>
+            <div class="cards-grid">
+                <article class="news-card">
+                    <img src="https://www.rappler.com/tachyon/2025/04/UAAP-87-WVB-AdU-vs.-FEU-Shaina-Nitura-1478.jpg" alt="Basketball player dunking" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Basketball</span>
+                        <h3 class="card-title">Young Phenom Breaks Scoring Record</h3>
+                        <p class="card-description">A breakout season reaches new heights as an emerging star shatters the franchise single-season scoring record.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Oct 31, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThsOH3e-m1j44UB_6_Yws5ZbsT6gaDuwwXaw&s" alt="Basketball team in huddle" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Basketball</span>
+                        <h3 class="card-title">Trade Deadline: Major Roster Changes</h3>
+                        <p class="card-description">Several blockbuster trades shake up the league as teams make moves to bolster their championship aspirations.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Oct 30, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbrlHWW9rFa5dJu1N9Xfxd3myXP5JNf_163A&s" alt="Basketball game action" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Basketball</span>
+                        <h3 class="card-title">Underdog Team Eyes Playoff Spot</h3>
+                        <p class="card-description">Against the odds, an unexpected contender makes a surprising playoff run with their exceptional chemistry and determination.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Oct 29, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Tennis Section -->
+        <section id="tennis">
+            <h2>Tennis</h2>
+            <div class="cards-grid">
+                <article class="news-card">
+                    <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/aa0719b5ae75cd1b1e977851d955c40f8ba33a2d-1600x900.jpg?auto=format&fit=max&w=1920" alt="Tennis player serving" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Tennis</span>
+                        <h3 class="card-title">Legend Announces Finals Tournament</h3>
+                        <p class="card-description">An iconic tennis champion announces her participation in one final major tournament before embarking on retirement.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Oct 28, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://images.prismic.io/fft-rg-commun-news/Zl8ASZm069VX1cPp_DanielaHantuchova%26LindsayDavenport-Roland-Garros2023-PaulineBalletFFT.jpg?auto=format,compress?auto=compress,format&rect=4,0,2994,2000&w=1000&h=800" alt="Tennis match" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Tennis</span>
+                        <h3 class="card-title">Doubles Champions Defend Title</h3>
+                        <p class="card-description">The defending champions return to defend their doubles title in what could be another thrilling championship run.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Oct 27, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://www.atptour.com/-/media/images/news/2023/10/26/18/38/qualifying--16x9-for-com.jpg" alt="Tennis player in action" class="card-image">
+                    <div class="card-content">
+                        <span class="card-category">Tennis</span>
+                        <h3 class="card-title">Up-and-Comer Qualifies for Grand Slam</h3>
+                        <p class="card-description">A rising star earns their place in the prestigious Grand Slam tournament, marking a major milestone in their young career.</p>
+                        <div class="card-meta">
+                            <span class="card-date">Oct 26, 2025</span>
+                            <a href="#" class="card-link">Read More →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 SportsHub News. All rights reserved. Your trusted source for sports news and updates.</p>
+    </footer>
+</body>
+</html>
